@@ -1,0 +1,11 @@
+model,config,seed,checkpoint,epoch,test_rows,test_mae,test_rmse
+Original MLP,sigmoid lr=0.01 h=64-32 bs=32 do=0,123,stage5__sigmoid_lr0.01_h64-32_bs32_do0__seed123.pt,31,1346,0.40955693120137965,0.5660856995160345
+Original MLP,sigmoid lr=0.01 h=64-32 bs=32 do=0,0,stage5__sigmoid_lr0.01_h64-32_bs32_do0__seed0.pt,191,1346,0.4101699975299935,0.5647781563205648
+Original MLP,sigmoid lr=0.01 h=64-32 bs=32 do=0,1,stage5__sigmoid_lr0.01_h64-32_bs32_do0__seed1.pt,195,1346,0.4083047888038308,0.5646934854777212
+Original MLP,sigmoid lr=0.01 h=64-32 bs=32 do=0,2,stage5__sigmoid_lr0.01_h64-32_bs32_do0__seed2.pt,193,1346,0.40935193456854974,0.5649247444798905
+Original MLP,sigmoid lr=0.01 h=64-32 bs=32 do=0,3,stage5__sigmoid_lr0.01_h64-32_bs32_do0__seed3.pt,90,1346,0.4088533613593301,0.5648497643114138
+Selected MLP,sigmoid lr=0.1 h=64 bs=32 do=0.1,123,stage5__sigmoid_lr0.1_h64_bs32_do0.1__seed123.pt,17,1346,0.40869280615993103,0.5632572049874407
+Selected MLP,sigmoid lr=0.1 h=64 bs=32 do=0.1,0,stage5__sigmoid_lr0.1_h64_bs32_do0.1__seed0.pt,23,1346,0.4098053490712937,0.5664218735720142
+Selected MLP,sigmoid lr=0.1 h=64 bs=32 do=0.1,1,stage5__sigmoid_lr0.1_h64_bs32_do0.1__seed1.pt,56,1346,0.4066533650880464,0.5655890483757947
+Selected MLP,sigmoid lr=0.1 h=64 bs=32 do=0.1,2,stage5__sigmoid_lr0.1_h64_bs32_do0.1__seed2.pt,136,1346,0.40449065615438645,0.564491793233925
+Selected MLP,sigmoid lr=0.1 h=64 bs=32 do=0.1,3,stage5__sigmoid_lr0.1_h64_bs32_do0.1__seed3.pt,35,1346,0.40373975513035815,0.5640447021341888

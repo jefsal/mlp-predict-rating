@@ -25,26 +25,49 @@ def mae_rmse(y_true, y_pred):
     return np.abs(error).mean(), np.sqrt((error ** 2).mean())
 
 
-def evaluate_validation(model, loaders, stats):
-    """Print MAE and RMSE on the validation set for the MLP and the two baselines."""
-    validation = split_by_date(load_forecasts())[1]
-    y_true = validation[TARGET].to_numpy()
+SPLITS = ("train", "validation", "test")  # the order split_by_date() returns them in
 
-    # The validation loader does not shuffle, so its rows match this table's order.
-    # The model works in standardized units, so convert back to rating points.
-    mlp_pred = predict(model, loaders["validation"]) * stats["y_std"] + stats["y_mean"]
+
+def evaluate_rows(model, loader, rows, stats):
+    """MAE and RMSE for the MLP and the two baselines on one split, in rating points.
+
+    `rows` is that split's table and `loader` must give the same rows in the same
+    order (the validation and test loaders do not shuffle). Returns {name: (mae, rmse)}.
+    """
+    y_true = rows[TARGET].to_numpy()
+
+    # The model works in standardized units, so convert back to rating points
+    # with the training statistics.
+    mlp_pred = predict(model, loader) * stats["y_std"] + stats["y_mean"]
     mean_pred = np.full_like(y_true, stats["y_mean"])  # training mean for every row
-    recent_pred = validation["past_5_rating_mean"].to_numpy()
+    recent_pred = rows["past_5_rating_mean"].to_numpy()
 
-    results = {
+    predictions = {
         "Always the training mean": mean_pred,
         "Recent average (last 5)": recent_pred,
         "MLP": mlp_pred,
     }
-    print(f"{'Validation':26s} {'MAE':>6s} {'RMSE':>6s}")
-    for name, pred in results.items():
-        mae, rmse = mae_rmse(y_true, pred)
-        print(f"{name:26s} {mae:6.3f} {rmse:6.3f}")
+    return {name: mae_rmse(y_true, pred) for name, pred in predictions.items()}
+
+
+def evaluate_split(model, loaders, stats, split="validation", show=True):
+    """MAE and RMSE on one split ("validation" by default) for the MLP and the baselines.
+
+    Returns {name: (mae, rmse)} in rating points and prints the table unless show=False.
+    """
+    rows = split_by_date(load_forecasts())[SPLITS.index(split)]
+    results = evaluate_rows(model, loaders[split], rows, stats)
+
+    if show:
+        print(f"{split.capitalize():26s} {'MAE':>6s} {'RMSE':>6s}")
+        for name, (mae, rmse) in results.items():
+            print(f"{name:26s} {mae:6.3f} {rmse:6.3f}")
+    return results
+
+
+def evaluate_validation(model, loaders, stats, show=True):
+    """MAE and RMSE on the validation set (unchanged behavior; see evaluate_split)."""
+    return evaluate_split(model, loaders, stats, split="validation", show=show)
 
 
 def plot_losses(train_losses, validation_losses, path=None):
